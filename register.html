@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your Novexa Consulting account and start your business transformation.">
+  <title>Register — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <div class="grid-bg"></div>
+      <div class="particles" data-particles="20"></div>
+      <i class="float-icon fi1 fa-solid fa-rocket"></i>
+      <i class="float-icon fi2 fa-solid fa-chart-pie"></i>
+      <i class="float-icon fi3 fa-solid fa-handshake"></i>
+      <i class="float-icon fi4 fa-solid fa-building"></i>
+      <a href="index.html" class="logo"><img src="assets/stackly-whitish_blue-logo.webp" alt="Stackly" class="logo-img"></a>
+      <h2>Start your <span class="text-grad">transformation</span> journey today.</h2>
+      <p>Join 500+ enterprises unlocking growth with data-driven consulting. Setup takes less than 2 minutes.</p>
+      <div class="auth-feats">
+        <div class="af"><i class="fa-solid fa-gift"></i> Free 30-minute strategy call</div>
+        <div class="af"><i class="fa-solid fa-bolt"></i> Instant dashboard access</div>
+        <div class="af"><i class="fa-solid fa-ban"></i> No credit card required</div>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span></div>
+      <div class="glass auth-card">
+        <div class="top-actions">
+          <a href="index.html" class="link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+          <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+        </div>
+        <h1>Create Account</h1>
+        <p class="sub">Get started with your free consulting workspace.</p>
+        <form id="registerForm" novalidate>
+          <div class="grid g-2">
+            <div class="field"><label>Company Name</label><i class="fi fa-solid fa-building"></i><input class="control" name="company" required placeholder="Acme Inc."><span class="err">Required.</span></div>
+            <div class="field"><label>Full Name</label><i class="fi fa-solid fa-user"></i><input class="control" name="name" required placeholder="Jane Doe"><span class="err">Required.</span></div>
+          </div>
+          <div class="field"><label>Email Address</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="you@company.com"><span class="err">Enter a valid email.</span></div>
+          <div class="field">
+            <label>Phone Number</label>
+            <div class="phone-row">
+              <div class="country-select">
+                <div class="country-btn" id="countryBtn"><span id="flagEmoji">🇺🇸</span> <span id="dialCode">+1</span> <i class="fa-solid fa-chevron-down" style="font-size:.7rem"></i></div>
+                <div class="country-menu" id="countryMenu">
+                  <input type="text" id="countrySearch" placeholder="Search country...">
+                  <ul id="countryList"></ul>
+                </div>
+              </div>
+              <input class="control" type="tel" name="phone" required placeholder="555 000 0000">
+            </div>
+            <span class="err">Enter a valid phone number.</span>
+          </div>
+          <div class="field"><label>Select Role</label><i class="fi fa-solid fa-user-tag"></i><select class="control" name="role"><option value="Administrator">Administrator</option><option value="Consultant">Consultant</option><option value="Client">Client</option><option value="Manager">Manager</option></select></div>
+          <div class="field pass-wrap"><label>Password</label><i class="fi fa-solid fa-lock"></i><input class="control" type="password" name="password" id="regPass" required placeholder="Create a strong password" minlength="8"><button type="button" class="pass-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+            <div class="strength"><span id="strengthBar"></span></div><div class="strength-label" id="strengthLabel">Password strength</div>
+          </div>
+          <div class="field pass-wrap"><label>Confirm Password</label><i class="fi fa-solid fa-lock"></i><input class="control" type="password" name="confirm" required placeholder="Re-enter password"><button type="button" class="pass-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button><span class="err">Passwords must match.</span></div>
+          <label class="checkbox" style="margin-bottom:22px"><input type="checkbox" name="terms" required><span class="box"><i class="fa-solid fa-check"></i></span> I agree to the <a href="#" class="link">Terms &amp; Privacy Policy</a></label>
+          <button class="btn btn-block" type="submit">Create Account <i class="fa-solid fa-user-plus"></i></button>
+        </form>
+        <div class="or-divider">or sign up with</div>
+        <div class="social-auth">
+          <button type="button" data-social="Google"><i class="fa-brands fa-google"></i> Google</button>
+          <button type="button" data-social="LinkedIn"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</button>
+        </div>
+        <p class="auth-foot">Already have an account? <a href="login.html" class="link">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

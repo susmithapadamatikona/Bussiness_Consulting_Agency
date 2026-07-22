@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Novexa serves 12 industries — healthcare, finance, retail, manufacturing, technology, energy and more with tailored consulting.">
+  <title>Industries — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Industries</span>
+      <h1 data-reveal>Deep Expertise, <span class="text-grad">Every Sector</span></h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">We speak the language of your industry — with specialists who've lived and led in your world.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>Industries</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid g-4" id="ind-grid"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--secondary-bg)">
+    <div class="container">
+      <div class="grid g-2" style="align-items:center;gap:60px">
+        <div data-reveal="left"><span class="eyebrow">Cross-Industry Impact</span><h2 class="section-title">Numbers That <span class="grad">Speak Volumes</span></h2><p class="muted">Our sector specialists have delivered transformative results across every major industry vertical.</p></div>
+        <div class="grid g-2" data-reveal="right">
+          <div class="card text-center"><b class="text-grad" style="font-family:var(--font-head);font-size:2.2rem"><span data-count="12">0</span></b><p class="muted">Industries served</p></div>
+          <div class="card text-center"><b class="text-grad" style="font-family:var(--font-head);font-size:2.2rem"><span data-count="340" data-suffix="+">0</span></b><p class="muted">Sector experts</p></div>
+          <div class="card text-center"><b class="text-grad" style="font-family:var(--font-head);font-size:2.2rem"><span data-count="2.4" data-prefix="$" data-suffix="B">0</span></b><p class="muted">Value created</p></div>
+          <div class="card text-center"><b class="text-grad" style="font-family:var(--font-head);font-size:2.2rem"><span data-count="30" data-suffix="+">0</span></b><p class="muted">Countries</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section><div class="container"><div class="cta-banner" data-reveal="zoom"><h2>Your Industry Is Our Specialty</h2><p>Let's discuss the unique challenges and opportunities in your sector.</p><a href="contact.html" class="btn">Speak With a Specialist <i class="fa-solid fa-arrow-right"></i></a></div></div></section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const inds=[
+        {n:'Healthcare',d:'Digital health, patient outcomes & compliance.',img:'1538108149393-fbbd81895907'},
+        {n:'Finance',d:'Fintech, risk, and regulatory transformation.',img:'1554224155-6726b3ff858f'},
+        {n:'Retail',d:'Omnichannel commerce & customer experience.',img:'1441986300917-64674bd600d8'},
+        {n:'Manufacturing',d:'Smart factories & Industry 4.0 automation.',img:'1504917595217-d4dc5ebe6122'},
+        {n:'Education',d:'EdTech platforms & institutional strategy.',img:'1509062522246-3755977927d7'},
+        {n:'Technology',d:'Product strategy & engineering excellence.',img:'1451187580459-43490279c0fa'},
+        {n:'Construction',d:'Project analytics & digital site management.',img:'1541888946425-d81bb19240f5'},
+        {n:'Real Estate',d:'PropTech, valuation & portfolio optimization.',img:'1486406146926-c627a92ad1ab'},
+        {n:'Hospitality',d:'Guest experience & revenue management.',img:'1566073771259-6a8506099945'},
+        {n:'Logistics',d:'Supply chain visibility & route optimization.',img:'1553413077-190dd305871c'},
+        {n:'Government',d:'Public sector modernization & citizen services.',img:'1529107386315-e1a2ed48a620'},
+        {n:'Energy',d:'Renewables, grid analytics & sustainability.',img:'1509391366360-2e959784a276'}
+      ];
+      const g=document.getElementById('ind-grid');
+      g.innerHTML=inds.map((x,idx)=>`<a href="#" class="ind-tile" data-reveal data-delay="${(idx%4)+1}"><img src="assets/images/photo-${x.img}.webp" alt="${x.n}" loading="lazy" onerror="this.style.display='none'"><div class="ind-cap"><h3>${x.n}</h3><p>${x.d}</p></div></a>`).join('');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+      g.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+    })();
+  </script>
+</body>
+</html>

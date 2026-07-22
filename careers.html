@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Careers at Novexa Consulting — explore open positions, our culture and employee benefits. Join a world-class team.">
+  <title>Careers — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .job{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .job .meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted-text);font-size:.85rem;margin-top:6px}
+    .job .meta span{display:inline-flex;align-items:center;gap:6px}
+  </style>
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Careers</span>
+      <h1 data-reveal>Build the Future <span class="text-grad">With Us</span></h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">Do the best work of your life alongside brilliant people who care about impact.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>Careers</span></div>
+    </div>
+  </section>
+
+  <!-- Culture -->
+  <section>
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">Life at Novexa</span><h2 class="section-title">A Culture of <span class="grad">Growth</span></h2></div>
+      <div data-reveal="zoom" style="border-radius:var(--radius-lg);overflow:hidden;position:relative;box-shadow:var(--shadow-soft);margin-bottom:40px">
+        <img src="assets/images/photo-1543269865-cbf427effbad.webp" alt="Novexa team culture" loading="lazy" onerror="this.style.display='none'" style="width:100%;height:min(42vw,400px);object-fit:cover;display:block">
+        <span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,59,71,0.6))"></span>
+        <div style="position:absolute;bottom:28px;left:28px;z-index:2;max-width:520px"><h3 style="color:#fff;font-size:1.5rem;margin-bottom:6px">We build careers, not just teams</h3><p style="color:rgba(255,255,255,.85);margin:0">480+ people across 30 countries doing the best work of their lives.</p></div>
+      </div>
+      <div class="grid g-4">
+        <div class="card text-center" data-reveal data-delay="1"><div class="icon-badge" style="margin:0 auto 20px"><i class="fa-solid fa-globe"></i></div><h4>Remote-First</h4><p class="muted">Work from anywhere, anytime.</p></div>
+        <div class="card text-center" data-reveal data-delay="2"><div class="icon-badge" style="margin:0 auto 20px"><i class="fa-solid fa-seedling"></i></div><h4>Learn &amp; Grow</h4><p class="muted">$5k annual learning budget.</p></div>
+        <div class="card text-center" data-reveal data-delay="3"><div class="icon-badge" style="margin:0 auto 20px"><i class="fa-solid fa-heart-pulse"></i></div><h4>Wellbeing</h4><p class="muted">Premium health & wellness.</p></div>
+        <div class="card text-center" data-reveal data-delay="4"><div class="icon-badge" style="margin:0 auto 20px"><i class="fa-solid fa-scale-balanced"></i></div><h4>Balance</h4><p class="muted">Unlimited PTO, real flexibility.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open positions -->
+  <section style="background:var(--secondary-bg)">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">Open Positions</span><h2 class="section-title">Join Our <span class="grad">Growing Team</span></h2></div>
+      <div class="grid" style="gap:16px;max-width:900px;margin:0 auto" id="jobs"></div>
+    </div>
+  </section>
+
+  <!-- Application form -->
+  <section>
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">Apply Now</span><h2 class="section-title">Take the <span class="grad">First Step</span></h2></div>
+      <form class="card" style="max-width:680px;margin:0 auto" id="applyForm" novalidate data-reveal>
+        <div class="grid g-2">
+          <div class="field no-icon"><label>Full Name</label><input class="control" name="name" required placeholder="Jane Doe"><span class="err">Please enter your name.</span></div>
+          <div class="field no-icon"><label>Email</label><input class="control" type="email" name="email" required placeholder="jane@email.com"><span class="err">Enter a valid email.</span></div>
+        </div>
+        <div class="grid g-2">
+          <div class="field no-icon"><label>Position</label><select class="control" name="role"><option>Senior Strategy Consultant</option><option>AI/ML Engineer</option><option>Financial Analyst</option><option>UX Designer</option><option>Other</option></select></div>
+          <div class="field no-icon"><label>LinkedIn / Portfolio</label><input class="control" name="link" placeholder="https://"></div>
+        </div>
+        <div class="field no-icon"><label>Why do you want to join Novexa?</label><textarea class="control" name="msg" required placeholder="Tell us about yourself..."></textarea><span class="err">Please add a short note.</span></div>
+        <button class="btn btn-block" type="submit">Submit Application <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const jobs=[
+        {t:'Senior Strategy Consultant',d:'Strategy',loc:'Remote · Global',type:'Full-time'},
+        {t:'AI/ML Engineer',d:'Technology',loc:'San Francisco',type:'Full-time'},
+        {t:'Financial Analyst',d:'Finance',loc:'London',type:'Full-time'},
+        {t:'Cyber Security Specialist',d:'Security',loc:'Remote · EU',type:'Full-time'},
+        {t:'UX/Product Designer',d:'Design',loc:'Remote · Global',type:'Contract'},
+        {t:'Client Success Manager',d:'Operations',loc:'New York',type:'Full-time'}
+      ];
+      const g=document.getElementById('jobs');
+      g.innerHTML=jobs.map((j,i)=>`<div class="card job" data-reveal data-delay="${(i%3)+1}"><div><h4 style="margin:0">${j.t}</h4><div class="meta"><span><i class="fa-solid fa-briefcase"></i> ${j.d}</span><span><i class="fa-solid fa-location-dot"></i> ${j.loc}</span><span><i class="fa-solid fa-clock"></i> ${j.type}</span></div></div><a href="#applyForm" class="btn btn-sm">Apply <i class="fa-solid fa-arrow-right"></i></a></div>`).join('');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+      g.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+      const f=document.getElementById('applyForm');
+      f.addEventListener('submit',function(e){
+        e.preventDefault(); let ok=true;
+        f.querySelectorAll('[required]').forEach(function(inp){
+          const field=inp.closest('.field');
+          const bad=!inp.value.trim()||(inp.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value));
+          field.classList.toggle('invalid',bad); field.classList.toggle('valid',!bad); if(bad) ok=false;
+        });
+        if(ok){window.toast('Application submitted! We\'ll be in touch soon.','success'); f.reset(); f.querySelectorAll('.valid').forEach(x=>x.classList.remove('valid'));}
+        else window.toast('Please fix the highlighted fields.','error');
+      });
+    })();
+  </script>
+</body>
+</html>

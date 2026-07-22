@@ -1,0 +1,112 @@
+/* =========================================================
+   animations.css — Keyframes, 3D effects, scroll reveals
+   ========================================================= */
+
+/* ---- Keyframes ---- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.08); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(13,75,90,0.4); }
+  50% { box-shadow: 0 0 40px rgba(13,75,90,0.8); }
+}
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+  50% { transform: translateY(-22px) rotateX(8deg) rotateY(-8deg); }
+}
+@keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
+@keyframes toastIn { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes gridScroll { from { background-position: 0 0; } to { background-position: 0 60px; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes drift { 0% { transform: translateY(0) rotate(0); } 100% { transform: translateY(-1000px) rotate(360deg); } }
+@keyframes barGrow { from { height: 0; } }
+@keyframes countPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---- AOS-lite: scroll reveal ---- */
+[data-reveal] {
+  opacity: 0; transform: translateY(46px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal="left"] { transform: translateX(-60px); }
+[data-reveal="right"] { transform: translateX(60px); }
+[data-reveal="zoom"] { transform: scale(0.86); }
+[data-reveal="flip"] { transform: perspective(800px) rotateX(28deg); transform-origin: top; }
+[data-reveal].in { opacity: 1; transform: none; }
+[data-delay="1"] { transition-delay: 0.1s; }
+[data-delay="2"] { transition-delay: 0.2s; }
+[data-delay="3"] { transition-delay: 0.3s; }
+[data-delay="4"] { transition-delay: 0.4s; }
+[data-delay="5"] { transition-delay: 0.5s; }
+
+/* ---- Floating 3D objects ---- */
+.float-3d { animation: float3d 8s ease-in-out infinite; transform-style: preserve-3d; }
+.float-3d.slow { animation-duration: 12s; }
+.cube {
+  position: relative; width: 90px; height: 90px; transform-style: preserve-3d;
+  animation: spinSlow 14s linear infinite;
+}
+.cube .face {
+  position: absolute; width: 90px; height: 90px; background: var(--glass-gradient);
+  border: 1px solid var(--glass-border); backdrop-filter: blur(6px); display: grid; place-items: center;
+  font-size: 1.6rem; color: var(--primary);
+}
+.cube .f-front { transform: translateZ(45px); }
+.cube .f-back { transform: rotateY(180deg) translateZ(45px); }
+.cube .f-right { transform: rotateY(90deg) translateZ(45px); }
+.cube .f-left { transform: rotateY(-90deg) translateZ(45px); }
+.cube .f-top { transform: rotateX(90deg) translateZ(45px); }
+.cube .f-bottom { transform: rotateX(-90deg) translateZ(45px); }
+
+/* ---- Neon border ---- */
+.neon-border { position: relative; }
+.neon-border::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; z-index: -1;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+  background-size: 200% 100%; animation: shine 3s linear infinite; filter: blur(6px); opacity: 0.5;
+}
+
+/* ---- Animated grid backdrop ---- */
+.grid-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(rgba(28,97,114,0.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(28,97,114,0.08) 1px, transparent 1px);
+  background-size: 60px 60px; animation: gridScroll 8s linear infinite;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%);
+}
+
+/* ---- Particles ---- */
+.particles { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.particle { position: absolute; bottom: -20px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); opacity: 0.5; animation: drift linear infinite; }
+
+/* ---- Typing cursor ---- */
+.type-cursor { display: inline-block; width: 3px; height: 1em; background: var(--primary); margin-left: 4px; vertical-align: text-bottom; animation: blink 1s step-end infinite; }
+
+/* ---- Shine text ---- */
+.shine-text {
+  background: linear-gradient(90deg, var(--muted-text) 0%, var(--white) 50%, var(--muted-text) 100%);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+/* ---- Marquee (client logos) ---- */
+.marquee { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; gap: 60px; width: max-content; animation: marquee 26s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---- Progress bars ---- */
+.progress { height: 9px; border-radius: 20px; background: var(--card-bg); overflow: hidden; }
+.progress > span { display: block; height: 100%; border-radius: 20px; background: var(--brand-gradient); width: 0; transition: width 1.4s var(--ease); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Novexa Consulting client dashboard — analytics, projects, revenue, tasks and reports.">
+  <title>Dashboard — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dash">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="sidebar">
+      <a href="index.html" class="brand"><img src="assets/stackly-whitish_blue-logo.webp" alt="Stackly" class="logo-img"></a>
+      <nav class="dash-nav">
+        <div class="grp-label">Main</div>
+        <a href="#" class="active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="#" data-view="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+        <a href="#" data-view="clients"><i class="fa-solid fa-users"></i> Clients <span class="count">142</span></a>
+        <a href="#" data-view="projects"><i class="fa-solid fa-diagram-project"></i> Projects <span class="count">28</span></a>
+        <a href="#" data-view="consultants"><i class="fa-solid fa-user-tie"></i> Consultants</a>
+        <a href="#" data-view="services"><i class="fa-solid fa-briefcase"></i> Services</a>
+        <div class="grp-label">Workspace</div>
+        <a href="#" data-view="meetings"><i class="fa-solid fa-calendar-check"></i> Meetings <span class="count">5</span></a>
+        <a href="#" data-view="reports"><i class="fa-solid fa-file-lines"></i> Reports</a>
+        <a href="#" data-view="invoices"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</a>
+        <a href="#" data-view="messages"><i class="fa-solid fa-message"></i> Messages <span class="count">9</span></a>
+        <a href="#" data-view="calendar"><i class="fa-solid fa-calendar-days"></i> Calendar</a>
+        <div class="grp-label">System</div>
+        <a href="#" data-view="notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+        <a href="#" data-view="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+      </nav>
+      <div class="dash-side-foot">
+        <a href="login.html" class="btn btn-ghost btn-block btn-sm"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </div>
+    </aside>
+    <div class="dash-overlay" id="overlay"></div>
+
+    <!-- Main -->
+    <div class="dash-main">
+      <header class="dash-top">
+        <div class="flex center gap-sm">
+          <button class="icon-btn dash-burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+          <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search anything..."></div>
+        </div>
+        <div class="top-right">
+          <button class="icon-btn" data-theme-toggle aria-label="Theme"><i class="fa-solid fa-sun"></i></button>
+          <button class="icon-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="badge-dot"></span></button>
+          <div class="dash-user"><div class="avatar" id="userAvatar">BH</div><div class="info"><b id="userName">Bhanu123</b><small id="userRole">Consultant</small></div><i class="fa-solid fa-chevron-down" style="font-size:.7rem;color:var(--muted-text)"></i></div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- ===== Dashboard view ===== -->
+        <section class="dash-view active" data-view="dashboard">
+        <h1 id="welcomeHead">Welcome back, Alexander 👋</h1>
+        <p class="welcome-sub">Here's what's happening with your business today.</p>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi"><div class="ki"><i class="fa-solid fa-dollar-sign"></i></div><span class="trend up">+18.2%</span><div class="kv">$<span data-count="2.45" data-suffix="M">0</span></div><div class="kl">Total Revenue</div></div>
+          <div class="kpi"><div class="ki"><i class="fa-solid fa-diagram-project"></i></div><span class="trend up">+12</span><div class="kv"><span data-count="142">0</span></div><div class="kl">Active Projects</div></div>
+          <div class="kpi"><div class="ki"><i class="fa-solid fa-users"></i></div><span class="trend up">+8.4%</span><div class="kv"><span data-count="1250">0</span></div><div class="kl">Total Clients</div></div>
+          <div class="kpi"><div class="ki"><i class="fa-solid fa-chart-line"></i></div><span class="trend down">-2.1%</span><div class="kv"><span data-count="94.7" data-suffix="%">0</span></div><div class="kl">Satisfaction</div></div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Revenue Overview</h3><div class="tabs"><button class="active">Year</button><button>Quarter</button><button>Month</button></div></div>
+            <div class="chart-holder"><canvas id="revChart" data-chart="area" data-values="120,180,150,220,190,260,240,310,280,360,340,420"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Revenue by Service</h3></div>
+            <div class="chart-holder" style="display:grid;place-items:center"><canvas id="donutChart" data-chart="donut" data-values="42,28,18,12" style="max-width:200px"></canvas></div>
+            <div class="grid" style="gap:8px;margin-top:16px">
+              <div class="flex center gap-sm" style="justify-content:space-between"><span><i class="fa-solid fa-circle" style="color:var(--primary);font-size:.6rem"></i> Strategy</span><b>42%</b></div>
+              <div class="flex center gap-sm" style="justify-content:space-between"><span><i class="fa-solid fa-circle" style="color:var(--secondary);font-size:.6rem"></i> AI &amp; Tech</span><b>28%</b></div>
+              <div class="flex center gap-sm" style="justify-content:space-between"><span><i class="fa-solid fa-circle" style="color:var(--purple);font-size:.6rem"></i> Finance</span><b>18%</b></div>
+              <div class="flex center gap-sm" style="justify-content:space-between"><span><i class="fa-solid fa-circle" style="color:var(--muted-text);font-size:.6rem"></i> Other</span><b>12%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth + tasks -->
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Growth Analytics</h3><span class="status-pill active">Live</span></div>
+            <div class="chart-holder sm"><canvas id="barChart" data-chart="bar" data-values="45,62,55,78,70,92,84" data-labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Today's Tasks</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">View all</a></div>
+            <div id="taskList">
+              <div class="task"><div class="tcheck" tabindex="0"><i class="fa-solid fa-check"></i></div><span class="tp">Prepare Q3 board presentation</span><span class="badge high">High</span></div>
+              <div class="task"><div class="tcheck done"><i class="fa-solid fa-check"></i></div><span class="tp completed">Review client onboarding flow</span><span class="badge med">Med</span></div>
+              <div class="task"><div class="tcheck" tabindex="0"><i class="fa-solid fa-check"></i></div><span class="tp">Finalize AI project scope</span><span class="badge high">High</span></div>
+              <div class="task"><div class="tcheck" tabindex="0"><i class="fa-solid fa-check"></i></div><span class="tp">Send invoice to Quantis Group</span><span class="badge low">Low</span></div>
+              <div class="task"><div class="tcheck" tabindex="0"><i class="fa-solid fa-check"></i></div><span class="tp">Schedule strategy call</span><span class="badge med">Med</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clients table + activity -->
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Recent Clients</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">See all</a></div>
+            <div style="overflow-x:auto">
+              <table class="dash-table">
+                <thead><tr><th>Client</th><th>Project</th><th>Value</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="mini-avatar">QG</span> Quantis Group</td><td>Digital Transformation</td><td>$248K</td><td><span class="status-pill active">Active</span></td></tr>
+                  <tr><td><span class="mini-avatar">VE</span> VoltEdge</td><td>AI Fraud Detection</td><td>$182K</td><td><span class="status-pill review">In Review</span></td></tr>
+                  <tr><td><span class="mini-avatar">ME</span> Meridian Ltd</td><td>Cloud Migration</td><td>$156K</td><td><span class="status-pill active">Active</span></td></tr>
+                  <tr><td><span class="mini-avatar">LU</span> Lumina</td><td>Market Research</td><td>$94K</td><td><span class="status-pill pending">Pending</span></td></tr>
+                  <tr><td><span class="mini-avatar">AP</span> Apex Labs</td><td>Cyber Security</td><td>$210K</td><td><span class="status-pill active">Active</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Recent Activity</h3></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-check"></i></div><div><p>Project "AI Detection" milestone completed</p><small>2 minutes ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-user-plus"></i></div><div><p>New client <b>Apex Labs</b> onboarded</p><small>1 hour ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--purple),var(--magenta))"><i class="fa-solid fa-file-invoice-dollar"></i></div><div><p>Invoice #4021 paid — $248,000</p><small>3 hours ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--primary),var(--secondary))"><i class="fa-solid fa-calendar-check"></i></div><div><p>Strategy call scheduled with Meridian</p><small>Yesterday</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--magenta),var(--purple))"><i class="fa-solid fa-triangle-exclamation"></i></div><div><p>Risk report flagged for review</p><small>Yesterday</small></div></div>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===== Analytics view ===== -->
+        <section class="dash-view" data-view="analytics">
+          <h1>Analytics</h1>
+          <p class="welcome-sub">Deep-dive into revenue, growth and performance trends.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-arrow-trend-up"></i></div><span class="trend up">+22%</span><div class="kv">$3.1M</div><div class="kl">Projected Revenue</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-bullseye"></i></div><span class="trend up">+5.3%</span><div class="kv">68%</div><div class="kl">Conversion Rate</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-clock"></i></div><span class="trend up">-8%</span><div class="kv">14d</div><div class="kl">Avg. Delivery</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-star"></i></div><span class="trend up">+0.2</span><div class="kv">4.8</div><div class="kl">Avg. Rating</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel"><div class="panel-head"><h3>Revenue Trend</h3><div class="tabs"><button class="active">12M</button><button>6M</button><button>3M</button></div></div><div class="chart-holder"><canvas data-chart="area" data-values="90,140,120,200,170,240,300,280,360,410,390,460"></canvas></div></div>
+            <div class="panel"><div class="panel-head"><h3>Weekly Performance</h3></div><div class="chart-holder"><canvas data-chart="bar" data-values="52,66,60,80,74,95,88" data-labels="Mon,Tue,Wed,Thu,Fri,Sat,Sun"></canvas></div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Traffic by Channel</h3></div>
+              <div class="chart-holder" style="display:grid;place-items:center"><canvas data-chart="donut" data-values="48,26,16,10" style="max-width:190px"></canvas></div>
+              <div style="margin-top:14px">
+                <div class="legend-row"><span><span class="dotc" style="background:var(--primary)"></span> Organic Search</span><b>48%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--accent)"></span> Referral</span><b>26%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--secondary)"></span> Direct</span><b>16%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--muted-text)"></span> Social</span><b>10%</b></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Conversion Funnel</h3></div>
+              <div style="margin-bottom:16px"><div class="flex center" style="justify-content:space-between"><span>Leads</span><b>12,480</b></div><div class="pbar"><span style="width:100%"></span></div></div>
+              <div style="margin-bottom:16px"><div class="flex center" style="justify-content:space-between"><span>Qualified</span><b>6,240</b></div><div class="pbar"><span style="width:70%"></span></div></div>
+              <div style="margin-bottom:16px"><div class="flex center" style="justify-content:space-between"><span>Proposals</span><b>2,180</b></div><div class="pbar"><span style="width:42%"></span></div></div>
+              <div><div class="flex center" style="justify-content:space-between"><span>Won</span><b>948</b></div><div class="pbar"><span style="width:24%"></span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Clients view ===== -->
+        <section class="dash-view" data-view="clients">
+          <h1>Clients</h1>
+          <p class="welcome-sub">Manage your client relationships in one place.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-users"></i></div><span class="trend up">+8.4%</span><div class="kv">1,250</div><div class="kl">Total Clients</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-user-plus"></i></div><span class="trend up">+34</span><div class="kv">34</div><div class="kl">New This Month</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-heart"></i></div><span class="trend up">+2.1%</span><div class="kv">96%</div><div class="kl">Retention Rate</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-sack-dollar"></i></div><span class="trend up">+12%</span><div class="kv">$184K</div><div class="kl">Avg. Lifetime Value</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Clients by Industry</h3></div>
+              <div class="chart-holder" style="display:grid;place-items:center"><canvas data-chart="donut" data-values="32,24,20,14,10" style="max-width:190px"></canvas></div>
+              <div style="margin-top:14px">
+                <div class="legend-row"><span><span class="dotc" style="background:var(--primary)"></span> Technology</span><b>32%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--accent)"></span> Finance</span><b>24%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--secondary)"></span> Healthcare</span><b>20%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--purple)"></span> Retail</span><b>14%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--muted-text)"></span> Other</span><b>10%</b></div>
+              </div>
+            </div>
+            <div class="panel"><div class="panel-head"><h3>Client Growth</h3></div><div class="chart-holder"><canvas data-chart="bar" data-values="820,910,980,1050,1120,1180,1250" data-labels="Jan,Feb,Mar,Apr,May,Jun,Jul"></canvas></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>All Clients</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">+ Add Client</a></div>
+            <div style="overflow-x:auto"><table class="dash-table">
+              <thead><tr><th>Client</th><th>Industry</th><th>Project</th><th>Value</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mini-avatar">QG</span> Quantis Group</td><td>Technology</td><td>Digital Transformation</td><td>$248K</td><td><span class="status-pill active">Active</span></td></tr>
+                <tr><td><span class="mini-avatar">VE</span> VoltEdge</td><td>Energy</td><td>AI Fraud Detection</td><td>$182K</td><td><span class="status-pill review">In Review</span></td></tr>
+                <tr><td><span class="mini-avatar">ME</span> Meridian Ltd</td><td>Finance</td><td>Cloud Migration</td><td>$156K</td><td><span class="status-pill active">Active</span></td></tr>
+                <tr><td><span class="mini-avatar">LU</span> Lumina</td><td>Retail</td><td>Market Research</td><td>$94K</td><td><span class="status-pill pending">Pending</span></td></tr>
+                <tr><td><span class="mini-avatar">AP</span> Apex Labs</td><td>Healthcare</td><td>Cyber Security</td><td>$210K</td><td><span class="status-pill active">Active</span></td></tr>
+                <tr><td><span class="mini-avatar">NX</span> Nexora</td><td>Logistics</td><td>Supply Chain</td><td>$130K</td><td><span class="status-pill review">In Review</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ===== Projects view ===== -->
+        <section class="dash-view" data-view="projects">
+          <h1>Projects</h1>
+          <p class="welcome-sub">Active engagements across your portfolio.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-diagram-project"></i></div><span class="trend up">+12</span><div class="kv">28</div><div class="kl">Active</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-circle-check"></i></div><span class="trend up">+9</span><div class="kv">184</div><div class="kl">Completed</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-pause"></i></div><span class="trend down">3</span><div class="kv">3</div><div class="kl">On Hold</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-triangle-exclamation"></i></div><span class="trend down">2</span><div class="kv">2</div><div class="kl">Overdue</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel"><div class="panel-head"><h3>Digital Transformation — Quantis</h3><span class="status-pill active">On Track</span></div><p class="welcome-sub" style="margin:0 0 10px">Lead: Priya Sharma · Due Aug 30</p><div class="pbar"><span style="width:72%"></span></div><small class="muted">72% complete</small></div>
+            <div class="panel"><div class="panel-head"><h3>AI Fraud Detection — VoltEdge</h3><span class="status-pill review">In Review</span></div><p class="welcome-sub" style="margin:0 0 10px">Lead: James Okafor · Due Sep 12</p><div class="pbar"><span style="width:54%"></span></div><small class="muted">54% complete</small></div>
+            <div class="panel"><div class="panel-head"><h3>Cloud Migration — Meridian</h3><span class="status-pill active">On Track</span></div><p class="welcome-sub" style="margin:0 0 10px">Lead: Lena Wagner · Due Oct 05</p><div class="pbar"><span style="width:38%"></span></div><small class="muted">38% complete</small></div>
+            <div class="panel"><div class="panel-head"><h3>Cyber Security — Apex Labs</h3><span class="status-pill pending">Planning</span></div><p class="welcome-sub" style="margin:0 0 10px">Lead: Elena Rodriguez · Due Nov 01</p><div class="pbar"><span style="width:15%"></span></div><small class="muted">15% complete</small></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Upcoming Milestones</h3></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-flag-checkered"></i></div><div><p>Quantis — UAT sign-off</p><small>Due Jul 28</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-flag-checkered"></i></div><div><p>VoltEdge — Model deployment</p><small>Due Aug 05</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-flag-checkered"></i></div><div><p>Meridian — Data migration phase 2</p><small>Due Aug 18</small></div></div>
+          </div>
+        </section>
+
+        <!-- ===== Consultants view ===== -->
+        <section class="dash-view" data-view="consultants">
+          <h1>Consultants</h1>
+          <p class="welcome-sub">Your expert team, ready to deliver.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-user-tie"></i></div><span class="trend up">+6</span><div class="kv">48</div><div class="kl">Total Consultants</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-gauge-high"></i></div><span class="trend up">+3%</span><div class="kv">87%</div><div class="kl">Utilization</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-star"></i></div><span class="trend up">+0.1</span><div class="kv">4.9</div><div class="kl">Avg. Rating</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-circle-check"></i></div><span class="trend up">+2</span><div class="kv">6</div><div class="kl">Available Now</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px">
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">AV</div><b>Alexander Voss</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">CEO · Strategy</p></div>
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">PS</div><b>Priya Sharma</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">Managing Director</p></div>
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">JO</div><b>James Okafor</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">Technology</p></div>
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">ER</div><b>Elena Rodriguez</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">Finance</p></div>
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">LW</div><b>Lena Wagner</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">Operations</p></div>
+            <div class="panel" style="text-align:center"><div class="avatar" style="margin:0 auto 12px">SN</div><b>Sofia Nilsson</b><p class="muted" style="font-size:.85rem;margin:2px 0 0">HR Consultant</p></div>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <div class="panel-head"><h3>Performance Overview</h3></div>
+            <div style="overflow-x:auto"><table class="dash-table">
+              <thead><tr><th>Consultant</th><th>Projects</th><th>Utilization</th><th>Rating</th></tr></thead>
+              <tbody>
+                <tr><td><span class="mini-avatar">AV</span> Alexander Voss</td><td>6</td><td>92%</td><td>4.9 ★</td></tr>
+                <tr><td><span class="mini-avatar">PS</span> Priya Sharma</td><td>8</td><td>95%</td><td>5.0 ★</td></tr>
+                <tr><td><span class="mini-avatar">JO</span> James Okafor</td><td>5</td><td>88%</td><td>4.8 ★</td></tr>
+                <tr><td><span class="mini-avatar">ER</span> Elena Rodriguez</td><td>7</td><td>90%</td><td>4.9 ★</td></tr>
+                <tr><td><span class="mini-avatar">LW</span> Lena Wagner</td><td>4</td><td>79%</td><td>4.7 ★</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ===== Services view ===== -->
+        <section class="dash-view" data-view="services">
+          <h1>Services</h1>
+          <p class="welcome-sub">Revenue contribution by service line.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-briefcase"></i></div><span class="trend up">18</span><div class="kv">18</div><div class="kl">Service Lines</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-fire"></i></div><span class="trend up">+4</span><div class="kv">Strategy</div><div class="kl">Top Demand</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-dollar-sign"></i></div><span class="trend up">+15%</span><div class="kv">$2.45M</div><div class="kl">Total Revenue</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-gauge-high"></i></div><span class="trend up">+6%</span><div class="kv">28</div><div class="kl">Active Engagements</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Revenue Share</h3></div>
+              <div class="chart-holder" style="display:grid;place-items:center"><canvas data-chart="donut" data-values="42,28,18,8,4" style="max-width:190px"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Demand Trend (12M)</h3></div>
+              <div class="chart-holder"><canvas data-chart="area" data-values="60,80,72,96,110,130,120,150,170,160,190,210"></canvas></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Service Breakdown</h3></div>
+            <div style="overflow-x:auto"><table class="dash-table">
+              <thead><tr><th>Service</th><th>Active Projects</th><th>Revenue</th><th>Share</th></tr></thead>
+              <tbody>
+                <tr><td><i class="fa-solid fa-chess-knight" style="color:var(--primary)"></i> Business Strategy</td><td>9</td><td>$1.02M</td><td>42%</td></tr>
+                <tr><td><i class="fa-solid fa-robot" style="color:var(--primary)"></i> AI &amp; Technology</td><td>7</td><td>$684K</td><td>28%</td></tr>
+                <tr><td><i class="fa-solid fa-coins" style="color:var(--primary)"></i> Financial Consulting</td><td>5</td><td>$441K</td><td>18%</td></tr>
+                <tr><td><i class="fa-solid fa-shield-halved" style="color:var(--primary)"></i> Cyber Security</td><td>4</td><td>$196K</td><td>8%</td></tr>
+                <tr><td><i class="fa-solid fa-cloud" style="color:var(--primary)"></i> Cloud Solutions</td><td>3</td><td>$98K</td><td>4%</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ===== Meetings view ===== -->
+        <section class="dash-view" data-view="meetings">
+          <h1>Meetings</h1>
+          <p class="welcome-sub">Your upcoming schedule.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-calendar-day"></i></div><span class="trend up">3</span><div class="kv">3</div><div class="kl">Today</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-calendar-week"></i></div><span class="trend up">11</span><div class="kv">11</div><div class="kl">This Week</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-calendar"></i></div><span class="trend up">42</span><div class="kv">42</div><div class="kl">This Month</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-user-check"></i></div><span class="trend up">+4%</span><div class="kv">92%</div><div class="kl">Attendance</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Upcoming</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">+ Schedule</a></div>
+              <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-video"></i></div><div><p>Strategy call with <b>Meridian Ltd</b></p><small>Today · 2:00 PM</small></div></div>
+              <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-users"></i></div><div><p>Q3 board presentation</p><small>Tomorrow · 10:00 AM</small></div></div>
+              <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-handshake"></i></div><div><p>Onboarding — <b>Apex Labs</b></p><small>Jul 24 · 3:30 PM</small></div></div>
+              <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-comments"></i></div><div><p>Weekly team sync</p><small>Jul 25 · 9:00 AM</small></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Recently Completed</h3></div>
+              <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-check"></i></div><div><p>Discovery workshop — <b>Lumina</b></p><small>Yesterday · 60 min</small></div></div>
+              <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-check"></i></div><div><p>Budget review — <b>VoltEdge</b></p><small>Jul 18 · 45 min</small></div></div>
+              <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-check"></i></div><div><p>Kickoff — <b>Quantis Group</b></p><small>Jul 15 · 90 min</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Reports view ===== -->
+        <section class="dash-view" data-view="reports">
+          <h1>Reports</h1>
+          <p class="welcome-sub">Download, generate and share business reports.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-file-lines"></i></div><span class="trend up">+12</span><div class="kv">86</div><div class="kl">Total Reports</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-clock-rotate-left"></i></div><span class="trend up">4</span><div class="kv">4</div><div class="kl">Scheduled</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-share-nodes"></i></div><span class="trend up">+7</span><div class="kv">19</div><div class="kl">Shared</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-download"></i></div><span class="trend up">+24%</span><div class="kv">312</div><div class="kl">Downloads</div></div>
+          </div>
+          <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div><h3 style="margin:0 0 4px">Generate a new report</h3><p class="muted" style="margin:0">Build a custom report across revenue, clients, projects and more.</p></div>
+            <button class="btn" onclick="window.toast&&window.toast('Generating your report...','info')"><i class="fa-solid fa-plus"></i> New Report</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Recent Reports</h3></div>
+            <div class="activity" style="justify-content:space-between"><div class="flex center gap-sm"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-file-pdf"></i></div><div><p>Q2 Performance Report</p><small>PDF · 2.4 MB · Jul 10</small></div></div><a href="#" class="btn btn-sm">Download</a></div>
+            <div class="activity" style="justify-content:space-between"><div class="flex center gap-sm"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-file-excel"></i></div><div><p>Revenue Breakdown 2026</p><small>XLSX · 1.1 MB · Jul 06</small></div></div><a href="#" class="btn btn-sm">Download</a></div>
+            <div class="activity" style="justify-content:space-between"><div class="flex center gap-sm"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-file-lines"></i></div><div><p>Client Satisfaction Survey</p><small>PDF · 890 KB · Jun 30</small></div></div><a href="#" class="btn btn-sm">Download</a></div>
+            <div class="activity" style="justify-content:space-between"><div class="flex center gap-sm"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-chart-pie"></i></div><div><p>Market Analysis — EMEA</p><small>PDF · 3.2 MB · Jun 22</small></div></div><a href="#" class="btn btn-sm">Download</a></div>
+            <div class="activity" style="justify-content:space-between"><div class="flex center gap-sm"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-file-invoice"></i></div><div><p>Quarterly Financials</p><small>PDF · 1.8 MB · Jun 15</small></div></div><a href="#" class="btn btn-sm">Download</a></div>
+          </div>
+        </section>
+
+        <!-- ===== Invoices view ===== -->
+        <section class="dash-view" data-view="invoices">
+          <h1>Invoices</h1>
+          <p class="welcome-sub">Billing and payment history.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-file-invoice-dollar"></i></div><span class="trend up">+9%</span><div class="kv">$2.45M</div><div class="kl">Total Billed</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-circle-check"></i></div><span class="trend up">78%</span><div class="kv">$1.91M</div><div class="kl">Paid</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-hourglass-half"></i></div><span class="trend down">$450K</span><div class="kv">$450K</div><div class="kl">Outstanding</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-triangle-exclamation"></i></div><span class="trend down">$94K</span><div class="kv">$94K</div><div class="kl">Overdue</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Payment Status</h3></div>
+              <div class="chart-holder" style="display:grid;place-items:center"><canvas data-chart="donut" data-values="78,18,4" style="max-width:190px"></canvas></div>
+              <div style="margin-top:14px">
+                <div class="legend-row"><span><span class="dotc" style="background:var(--primary)"></span> Paid</span><b>78%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--accent)"></span> Pending</span><b>18%</b></div>
+                <div class="legend-row"><span><span class="dotc" style="background:var(--secondary)"></span> Overdue</span><b>4%</b></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Monthly Billing</h3></div>
+              <div class="chart-holder"><canvas data-chart="bar" data-values="180,210,240,290,260,310,340" data-labels="Jan,Feb,Mar,Apr,May,Jun,Jul"></canvas></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>All Invoices</h3></div>
+            <div style="overflow-x:auto"><table class="dash-table">
+              <thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#4021</td><td>Quantis Group</td><td>$248,000</td><td>Jul 12, 2026</td><td><span class="status-pill active">Paid</span></td></tr>
+                <tr><td>#4020</td><td>VoltEdge</td><td>$182,000</td><td>Jul 08, 2026</td><td><span class="status-pill pending">Pending</span></td></tr>
+                <tr><td>#4019</td><td>Meridian Ltd</td><td>$156,000</td><td>Jul 01, 2026</td><td><span class="status-pill active">Paid</span></td></tr>
+                <tr><td>#4018</td><td>Lumina</td><td>$94,000</td><td>Jun 25, 2026</td><td><span class="status-pill review">Overdue</span></td></tr>
+                <tr><td>#4017</td><td>Apex Labs</td><td>$210,000</td><td>Jun 18, 2026</td><td><span class="status-pill active">Paid</span></td></tr>
+                <tr><td>#4016</td><td>Nexora</td><td>$130,000</td><td>Jun 10, 2026</td><td><span class="status-pill pending">Pending</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- ===== Messages view ===== -->
+        <section class="dash-view" data-view="messages">
+          <h1>Messages</h1>
+          <p class="welcome-sub">9 unread conversations.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-envelope"></i></div><span class="trend up">9</span><div class="kv">9</div><div class="kl">Unread</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-comments"></i></div><span class="trend up">128</span><div class="kv">128</div><div class="kl">Total Threads</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-clock"></i></div><span class="trend up">-12%</span><div class="kv">1.4h</div><div class="kl">Avg. Response</div></div>
+            <div class="kpi"><div class="ki"><i class="fa-solid fa-star"></i></div><span class="trend up">+3%</span><div class="kv">98%</div><div class="kl">Satisfaction</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Inbox</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">Mark all read</a></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)">SM</div><div><p><b>Sarah Mitchell</b> — Can we move the strategy call to 3pm?</p><small>5 min ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))">DK</div><div><p><b>David Kim</b> — The AI model results look fantastic!</p><small>1 hour ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--purple),var(--magenta))">AR</div><div><p><b>Ana Rossi</b> — Sending over the signed contract.</p><small>3 hours ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--primary),var(--secondary))">JT</div><div><p><b>James Thornton</b> — Thanks for the quick turnaround.</p><small>Yesterday</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--magenta),var(--purple))">LU</div><div><p><b>Lumina Team</b> — Question about the market research scope.</p><small>Yesterday</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--primary))">NX</div><div><p><b>Nexora Ops</b> — Great progress on the supply chain project!</p><small>2 days ago</small></div></div>
+          </div>
+        </section>
+
+        <!-- ===== Calendar view ===== -->
+        <section class="dash-view" data-view="calendar">
+          <h1>Calendar</h1>
+          <p class="welcome-sub">July 2026</p>
+          <div class="dash-grid" style="grid-template-columns:1.6fr 1fr">
+          <div class="panel">
+            <div class="panel-head"><h3>July 2026</h3><div class="tabs"><button class="active">Month</button><button>Week</button><button>Day</button></div></div>
+            <div class="cal-grid">
+              <span class="cal-h">Mon</span><span class="cal-h">Tue</span><span class="cal-h">Wed</span><span class="cal-h">Thu</span><span class="cal-h">Fri</span><span class="cal-h">Sat</span><span class="cal-h">Sun</span>
+              <span class="cal-d muted">30</span><span class="cal-d">1</span><span class="cal-d">2</span><span class="cal-d">3</span><span class="cal-d">4</span><span class="cal-d">5</span><span class="cal-d">6</span>
+              <span class="cal-d">7</span><span class="cal-d">8</span><span class="cal-d">9</span><span class="cal-d">10</span><span class="cal-d">11</span><span class="cal-d">12</span><span class="cal-d">13</span>
+              <span class="cal-d">14</span><span class="cal-d">15</span><span class="cal-d">16</span><span class="cal-d">17</span><span class="cal-d">18</span><span class="cal-d">19</span><span class="cal-d">20</span>
+              <span class="cal-d has-ev">21</span><span class="cal-d today">22</span><span class="cal-d">23</span><span class="cal-d has-ev">24</span><span class="cal-d has-ev">25</span><span class="cal-d">26</span><span class="cal-d">27</span>
+              <span class="cal-d">28</span><span class="cal-d">29</span><span class="cal-d">30</span><span class="cal-d">31</span><span class="cal-d muted">1</span><span class="cal-d muted">2</span><span class="cal-d muted">3</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Upcoming Events</h3></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-video"></i></div><div><p>Strategy call — Meridian</p><small>Jul 22 · 2:00 PM</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-handshake"></i></div><div><p>Onboarding — Apex Labs</p><small>Jul 24 · 3:30 PM</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-comments"></i></div><div><p>Weekly team sync</p><small>Jul 25 · 9:00 AM</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-cake-candles"></i></div><div><p>Company anniversary 🎉</p><small>Jul 21 · All day</small></div></div>
+          </div>
+          </div>
+        </section>
+
+        <!-- ===== Notifications view ===== -->
+        <section class="dash-view" data-view="notifications">
+          <h1>Notifications</h1>
+          <p class="welcome-sub">Stay on top of what matters.</p>
+          <div class="panel">
+            <div class="panel-head"><h3>All Notifications</h3><a href="#" class="link" style="color:var(--primary);font-size:.85rem">Mark all read</a></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-circle-check"></i></div><div><p>Invoice <b>#4021</b> was paid by Quantis Group</p><small>2 minutes ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-user-plus"></i></div><div><p>New client <b>Apex Labs</b> onboarded</p><small>1 hour ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--purple),var(--magenta))"><i class="fa-solid fa-triangle-exclamation"></i></div><div><p>Risk report flagged for review</p><small>Yesterday</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--primary),var(--secondary))"><i class="fa-solid fa-calendar-check"></i></div><div><p>Meeting with <b>Meridian</b> confirmed for 2 PM</p><small>Yesterday</small></div></div>
+            <div class="activity"><div class="ai" style="background:var(--brand-gradient)"><i class="fa-solid fa-flag-checkered"></i></div><div><p>Milestone completed on <b>AI Detection</b> project</p><small>2 days ago</small></div></div>
+            <div class="activity"><div class="ai" style="background:linear-gradient(135deg,var(--secondary),var(--purple))"><i class="fa-solid fa-message"></i></div><div><p>3 new messages from <b>David Kim</b></p><small>2 days ago</small></div></div>
+          </div>
+        </section>
+
+        <!-- ===== Settings view ===== -->
+        <section class="dash-view" data-view="settings">
+          <h1>Settings</h1>
+          <p class="welcome-sub">Manage your profile and preferences.</p>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel-head"><h3>Profile</h3></div>
+              <div class="field no-icon"><label>Full Name</label><input class="control" id="settingsName" type="text"></div>
+              <div class="field no-icon"><label>Email Address</label><input class="control" id="settingsEmail" type="email"></div>
+              <div class="field no-icon"><label>Company</label><input class="control" value="Stackly Consulting" ></div>
+              <div class="field no-icon"><label>Role</label><input class="control" id="settingsRole" value="Administrator" readonly></div>
+              <button class="btn" id="saveSettings"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+            </div>
+            <div>
+              <div class="panel">
+                <div class="panel-head"><h3>Preferences</h3></div>
+                <div class="set-row"><div><b>Email notifications</b><small>Receive project and billing updates</small></div><div class="dash-switch on"></div></div>
+                <div class="set-row"><div><b>Weekly digest</b><small>A summary every Monday morning</small></div><div class="dash-switch on"></div></div>
+                <div class="set-row"><div><b>Product updates</b><small>News about new features</small></div><div class="dash-switch"></div></div>
+              </div>
+              <div class="panel" style="margin-top:18px">
+                <div class="panel-head"><h3>Security</h3></div>
+                <div class="set-row"><div><b>Two-factor authentication</b><small>Extra layer of account security</small></div><div class="dash-switch on"></div></div>
+                <div class="set-row"><div><b>Login alerts</b><small>Notify me of new device sign-ins</small></div><div class="dash-switch on"></div></div>
+                <a href="#" class="btn btn-ghost btn-sm" style="margin-top:14px"><i class="fa-solid fa-key"></i> Change Password</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- View transition preloader -->
+  <div class="dash-loader" id="dashLoader">
+    <div class="dl-inner">
+      <img src="assets/stackly-whitish_blue-logo.webp" alt="Stackly" class="dl-logo">
+      <div class="dl-ring"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

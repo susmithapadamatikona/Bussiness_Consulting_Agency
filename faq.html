@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently asked questions about Novexa Consulting — services, pricing, engagements and support.">
+  <title>FAQ — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .faq-cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+    .faq-cats button{padding:10px 20px;border-radius:40px;background:var(--card-bg);border:1px solid var(--glass-border);color:var(--muted-text);cursor:pointer;font-weight:600;transition:.3s}
+    .faq-cats button.active,.faq-cats button:hover{background:var(--brand-gradient);color:#fff;border-color:transparent}
+    .acc{max-width:820px;margin:0 auto}
+    .acc-item{margin-bottom:14px;overflow:hidden}
+    .acc-q{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:1.05rem;color:var(--white)}
+    .acc-q i{transition:.4s var(--ease);color:var(--primary)}
+    .acc-item.open .acc-q i{transform:rotate(45deg)}
+    .acc-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted-text)}
+    .acc-a p{padding:0 26px 24px}
+  </style>
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Support</span>
+      <h1 data-reveal>Frequently Asked <span class="text-grad">Questions</span></h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">Everything you need to know about working with Novexa.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>FAQ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="newsletter-box" data-reveal style="margin-bottom:40px">
+        <input id="faqSearch" type="text" placeholder="Search questions..." aria-label="Search FAQ">
+        <button class="btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="faq-cats" data-reveal>
+        <button class="active" data-cat="all">All</button>
+        <button data-cat="general">General</button>
+        <button data-cat="pricing">Pricing</button>
+        <button data-cat="services">Services</button>
+        <button data-cat="support">Support</button>
+      </div>
+      <div class="acc" id="acc"></div>
+      <p class="text-center muted mt-lg" id="noResults" style="display:none">No questions match your search.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--secondary-bg)">
+    <div class="container"><div class="cta-banner" data-reveal="zoom"><h2>Still Have Questions?</h2><p>Our team is here to help. Reach out anytime.</p><a href="contact.html" class="btn">Contact Us <i class="fa-solid fa-arrow-right"></i></a></div></div>
+  </section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const faqs=[
+        {c:'general',q:'What makes Novexa different from other consulting firms?',a:'We combine top-tier strategic thinking with hands-on technical execution. We don\'t just advise — we build the solutions alongside you, tied to measurable KPIs.'},
+        {c:'general',q:'How long does a typical engagement last?',a:'Engagements range from focused 4-week sprints to multi-year transformation programs. Most clients see measurable value within the first 90 days.'},
+        {c:'services',q:'Which industries do you specialize in?',a:'We serve 12 major industries including healthcare, finance, retail, manufacturing, technology and energy, each with dedicated sector specialists.'},
+        {c:'services',q:'Do you offer AI and automation services?',a:'Yes. Our AI practice delivers generative AI integration, predictive analytics, intelligent automation and AI governance at enterprise scale.'},
+        {c:'pricing',q:'How is pricing structured?',a:'We offer transparent monthly plans (Starter, Professional, Business) plus custom Enterprise engagements. Yearly billing saves 20%.'},
+        {c:'pricing',q:'Is there a free consultation?',a:'Absolutely. We offer a complimentary 30-minute strategy call to understand your goals and recommend the right approach.'},
+        {c:'support',q:'What kind of support do you provide?',a:'Every engagement includes a dedicated senior partner. Business and Enterprise plans include 24/7 priority support.'},
+        {c:'support',q:'Can I upgrade or change my plan?',a:'Yes — you can adjust your plan at any time, and we\'ll prorate the difference automatically.'},
+        {c:'general',q:'Do you work with startups?',a:'Definitely. Our startup consulting practice helps founders with product strategy, go-to-market and fundraising readiness.'}
+      ];
+      const acc=document.getElementById('acc');
+      const noRes=document.getElementById('noResults');
+      function render(list){
+        acc.innerHTML=list.map((f,i)=>`<div class="card acc-item" data-cat="${f.c}"><div class="acc-q">${f.q}<i class="fa-solid fa-plus"></i></div><div class="acc-a"><p>${f.a}</p></div></div>`).join('');
+        acc.querySelectorAll('.acc-item').forEach(function(it){
+          it.querySelector('.acc-q').addEventListener('click',function(){
+            const open=it.classList.contains('open');
+            acc.querySelectorAll('.acc-item').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-a').style.maxHeight=null;});
+            if(!open){it.classList.add('open');it.querySelector('.acc-a').style.maxHeight=it.querySelector('.acc-a').scrollHeight+'px';}
+          });
+        });
+        noRes.style.display=list.length?'none':'block';
+      }
+      render(faqs);
+      document.querySelectorAll('.faq-cats button').forEach(function(b){
+        b.addEventListener('click',function(){
+          document.querySelectorAll('.faq-cats button').forEach(x=>x.classList.remove('active'));
+          b.classList.add('active');
+          const c=b.dataset.cat;
+          render(c==='all'?faqs:faqs.filter(f=>f.c===c));
+        });
+      });
+      document.getElementById('faqSearch').addEventListener('input',function(e){
+        const q=e.target.value.toLowerCase();
+        render(faqs.filter(f=>f.q.toLowerCase().includes(q)||f.a.toLowerCase().includes(q)));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Novexa case studies — real client transformations with measurable business growth metrics.">
+  <title>Case Studies — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Case Studies</span>
+      <h1 data-reveal>Proof in the <span class="text-grad">Numbers</span></h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">Every engagement tells a story of transformation. Here are a few of our favorites.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>Case Studies</span></div>
+    </div>
+  </section>
+
+  <!-- Featured detailed case -->
+  <section>
+    <div class="container">
+      <div class="card" data-reveal style="padding:0;overflow:hidden">
+        <div class="grid g-2" style="gap:0;align-items:stretch">
+          <div class="case-img" style="min-height:100%;border-radius:0"><img src="assets/images/photo-1576091160550-2173dba999ef.webp" alt="Healthcare transformation" loading="lazy" onerror="this.style.display='none'"><span class="tag pill">Healthcare</span></div>
+          <div style="padding:44px">
+            <h2 style="font-size:1.8rem;margin-bottom:8px">National Health Network Transformation</h2>
+            <p class="muted"><b class="text-grad">Overview:</b> A leading healthcare provider serving 8M patients faced fragmented legacy systems and rising operational costs.</p>
+            <p class="muted mt-sm"><b class="text-grad">Challenge:</b> Disconnected data, slow patient onboarding and mounting compliance risk.</p>
+            <p class="muted mt-sm"><b class="text-grad">Solution:</b> We unified data on a secure cloud platform, automated intake with AI and rebuilt the patient portal.</p>
+            <div class="metrics mt" style="display:flex;gap:34px;flex-wrap:wrap"><div><b class="text-grad" style="font-size:1.8rem;font-family:var(--font-head)">+184%</b><small class="muted" style="display:block">Patient reach</small></div><div><b class="text-grad" style="font-size:1.8rem;font-family:var(--font-head)">-42%</b><small class="muted" style="display:block">Operating cost</small></div><div><b class="text-grad" style="font-size:1.8rem;font-family:var(--font-head)">3x</b><small class="muted" style="display:block">Faster onboarding</small></div></div>
+            <div class="card mt" style="background:var(--card-bg);padding:20px"><p style="font-style:italic;margin:0">"Novexa didn't just advise — they built the future of our organization alongside us."</p><div class="flex gap-sm mt-sm center" style="justify-content:flex-start"><div class="avatar">JT</div><div><b>James Thornton</b><small class="muted" style="display:block">CIO, National Health Network</small></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid of cases -->
+  <section style="background:var(--secondary-bg)">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">More Wins</span><h2 class="section-title">Transformations Across <span class="grad">Every Sector</span></h2></div>
+      <div class="grid g-3" id="cs-grid"></div>
+    </div>
+  </section>
+
+  <section><div class="container"><div class="cta-banner" data-reveal="zoom"><h2>Your Success Story Starts Here</h2><p>Let's create measurable impact for your organization.</p><a href="contact.html" class="btn">Start Your Project <i class="fa-solid fa-arrow-right"></i></a></div></div></section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const cs=[
+        {img:'1611974789855-9c2a0a7236a3',t:'AI Fraud Detection',cat:'Finance',c:'linear-gradient(135deg,var(--secondary),var(--magenta))',m1:'-91%',l1:'Fraud loss',m2:'3x',l2:'Faster alerts'},
+        {img:'1441986300917-64674bd600d8',t:'Omnichannel Retail',cat:'Retail',c:'linear-gradient(135deg,var(--purple),var(--primary))',m1:'+312%',l1:'Online sales',m2:'+58',l2:'NPS points'},
+        {img:'1504917595217-d4dc5ebe6122',t:'Smart Factory Rollout',cat:'Manufacturing',c:'linear-gradient(135deg,var(--primary),var(--secondary))',m1:'-37%',l1:'Downtime',m2:'+64%',l2:'Output'},
+        {img:'1509391366360-2e959784a276',t:'Grid Analytics Platform',cat:'Energy',c:'linear-gradient(135deg,var(--magenta),var(--purple))',m1:'-28%',l1:'Energy waste',m2:'2.1x',l2:'Efficiency'},
+        {img:'1509062522246-3755977927d7',t:'EdTech Scale-Up',cat:'Education',c:'linear-gradient(135deg,var(--secondary),var(--primary))',m1:'+240%',l1:'Enrollment',m2:'4.8★',l2:'Rating'},
+        {img:'1553413077-190dd305871c',t:'Supply Chain Overhaul',cat:'Logistics',c:'linear-gradient(135deg,var(--purple),var(--magenta))',m1:'-45%',l1:'Delivery time',m2:'+33%',l2:'Margin'}
+      ];
+      const g=document.getElementById('cs-grid');
+      g.innerHTML=cs.map((x,idx)=>`<article class="card case-card" data-reveal data-delay="${(idx%3)+1}"><div class="case-img" style="background:${x.c}"><img src="assets/images/photo-${x.img}.webp" alt="${x.t}" loading="lazy" onerror="this.style.display='none'"><span class="tag pill">${x.cat}</span></div><div class="case-body"><h3>${x.t}</h3><p class="muted">A transformative engagement delivering exceptional, measurable business outcomes.</p><div class="metrics"><div><b>${x.m1}</b><small>${x.l1}</small></div><div><b>${x.m2}</b><small>${x.l2}</small></div></div><a href="#" class="arrow mt-sm" style="display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:700">Read More <i class="fa-solid fa-arrow-right"></i></a></div></article>`).join('');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+      g.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+    })();
+  </script>
+</body>
+</html>

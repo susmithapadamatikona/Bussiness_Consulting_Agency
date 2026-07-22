@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Novexa Consulting blog — insights on strategy, AI, finance, digital transformation and business growth.">
+  <title>Blog — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .blog-layout{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+    .side-widget{margin-bottom:24px}
+    .search-field{display:flex;gap:8px}
+    .search-field input{flex:1;padding:13px 16px;border-radius:12px;background:var(--card-bg);border:1px solid var(--glass-border);color:var(--light-text)}
+    .search-field input:focus{outline:none;border-color:var(--primary)}
+    .cat-list li a{display:flex;justify-content:space-between;padding:10px 0;color:var(--muted-text);border-bottom:1px solid var(--glass-border)}
+    .cat-list li a:hover{color:var(--primary)}
+    .tag-cloud{display:flex;flex-wrap:wrap;gap:8px}
+    .tag-cloud a{padding:6px 14px;border-radius:40px;background:var(--card-bg);border:1px solid var(--glass-border);font-size:.8rem;color:var(--muted-text)}
+    .tag-cloud a:hover{background:var(--brand-gradient);color:#fff;border-color:transparent}
+    .recent{display:flex;gap:12px;margin-bottom:16px}
+    .recent .rt{width:60px;height:60px;border-radius:12px;background:var(--brand-gradient);display:grid;place-items:center;color:#fff;flex-shrink:0}
+    .recent h5{font-size:.9rem;margin:0}
+    .recent small{color:var(--muted-text);font-size:.75rem}
+    @media(max-width:900px){.blog-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Insights</span>
+      <h1 data-reveal>The Novexa <span class="text-grad">Journal</span></h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">Fresh thinking on strategy, technology and the future of business.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>Blog</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="blog-layout">
+        <div>
+          <div class="grid g-2" id="blog-grid"></div>
+          <div class="flex center gap mt-lg"><button class="btn btn-ghost btn-sm">← Prev</button><button class="btn btn-sm">1</button><button class="btn btn-ghost btn-sm">2</button><button class="btn btn-ghost btn-sm">3</button><button class="btn btn-ghost btn-sm">Next →</button></div>
+        </div>
+        <aside>
+          <div class="card side-widget" data-reveal><h4>Search</h4><form class="search-field" onsubmit="event.preventDefault();window.toast&&window.toast('Searching articles...','info')"><input placeholder="Search articles..."><button class="btn btn-sm" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button></form></div>
+          <div class="card side-widget" data-reveal><h4>Categories</h4><ul class="cat-list"><li><a href="#">Strategy <span>12</span></a></li><li><a href="#">AI &amp; Tech <span>18</span></a></li><li><a href="#">Finance <span>9</span></a></li><li><a href="#">Security <span>7</span></a></li><li><a href="#">Leadership <span>11</span></a></li></ul></div>
+          <div class="card side-widget" data-reveal><h4>Recent Posts</h4><a href="blog-details.html" class="recent"><div class="rt"><i class="fa-solid fa-brain"></i></div><div><h5>Generative AI &amp; Strategy</h5><small>Jul 12, 2026</small></div></a><a href="blog-details.html" class="recent"><div class="rt"><i class="fa-solid fa-chart-column"></i></div><div><h5>5 Metrics Every CEO Tracks</h5><small>Jul 06, 2026</small></div></a><a href="blog-details.html" class="recent"><div class="rt"><i class="fa-solid fa-lock"></i></div><div><h5>Zero-Trust Enterprise</h5><small>Jun 28, 2026</small></div></a></div>
+          <div class="card side-widget" data-reveal><h4>Tags</h4><div class="tag-cloud"><a href="#">#AI</a><a href="#">#Strategy</a><a href="#">#Cloud</a><a href="#">#Growth</a><a href="#">#Fintech</a><a href="#">#Security</a><a href="#">#Data</a></div></div>
+          <div class="card side-widget neon-border" data-reveal><h4>Newsletter</h4><p class="muted" style="font-size:.88rem">Get insights in your inbox weekly.</p><form data-newsletter class="mt-sm"><input type="email" placeholder="Your email" style="width:100%;padding:12px;border-radius:12px;background:var(--card-bg);border:1px solid var(--glass-border);color:var(--light-text);margin-bottom:10px"><button class="btn btn-block btn-sm" type="submit">Subscribe</button></form></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const posts=[
+        {img:'1518770660439-4636190af475',cat:'AI',t:'How Generative AI Is Reshaping Corporate Strategy',d:'Jul 12, 2026',r:'6 min',c:'linear-gradient(135deg,var(--purple),var(--primary))'},
+        {img:'1460925895917-afdab827c52f',cat:'Finance',t:'5 Financial Metrics Every CEO Should Track in 2026',d:'Jul 06, 2026',r:'8 min',c:'linear-gradient(135deg,var(--secondary),var(--magenta))'},
+        {img:'1550751827-4bd374c3f58b',cat:'Security',t:'Building a Zero-Trust Enterprise From the Ground Up',d:'Jun 28, 2026',r:'5 min',c:'linear-gradient(135deg,var(--purple),var(--primary))'},
+        {img:'1451187580459-43490279c0fa',cat:'Cloud',t:'The Real Cost of Delaying Your Cloud Migration',d:'Jun 20, 2026',r:'7 min',c:'linear-gradient(135deg,var(--primary),var(--secondary))'},
+        {img:'1522071820081-009f0129c71c',cat:'Leadership',t:'Leading Distributed Teams in a Post-Office World',d:'Jun 14, 2026',r:'6 min',c:'linear-gradient(135deg,var(--magenta),var(--purple))'},
+        {img:'1559136555-9303baea8ebd',cat:'Growth',t:'From Startup to Scale-Up: A Founder\'s Playbook',d:'Jun 08, 2026',r:'9 min',c:'linear-gradient(135deg,var(--secondary),var(--primary))'}
+      ];
+      const g=document.getElementById('blog-grid');
+      g.innerHTML=posts.map((p,i)=>`<a href="blog-details.html" class="card blog-card" data-reveal data-delay="${(i%2)+1}"><div class="b-img" style="background:${p.c}"><img src="assets/images/photo-${p.img}.webp" alt="${p.t}" loading="lazy" onerror="this.style.display='none'"><span class="b-cat pill">${p.cat}</span></div><div class="b-body"><div class="b-meta"><span><i class="fa-regular fa-calendar"></i> ${p.d}</span><span><i class="fa-regular fa-clock"></i> ${p.r}</span></div><h3>${p.t}</h3><p>Read our latest expert analysis and actionable takeaways for leaders.</p></div></a>`).join('');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+      g.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+    })();
+  </script>
+</body>
+</html>

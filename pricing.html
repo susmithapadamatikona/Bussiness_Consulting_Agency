@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Novexa Consulting pricing — flexible plans from Starter to Enterprise with monthly and yearly billing.">
+  <title>Pricing — Novexa Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .toggle-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:50px}
+    .toggle{width:64px;height:34px;border-radius:40px;background:var(--card-bg);border:1px solid var(--glass-border);position:relative;cursor:pointer}
+    .toggle .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--brand-gradient);transition:.4s var(--ease);box-shadow:var(--glow)}
+    .toggle.year .knob{left:33px}
+    .price-card{text-align:center;display:flex;flex-direction:column}
+    .price-card .amt{font-family:var(--font-head);font-size:2.8rem;font-weight:700;color:var(--white);margin:14px 0 4px}
+    .price-card .amt span{font-size:1rem;color:var(--muted-text)}
+    .price-card ul{text-align:left;margin:24px 0;flex:1}
+    .price-card ul li{padding:8px 0;color:var(--light-text);display:flex;gap:10px;align-items:center}
+    .price-card ul li i{color:#29c98a}
+    .price-card ul li.off{color:var(--muted-text);text-decoration:line-through}
+    .price-card ul li.off i{color:var(--muted-text)}
+    .save-badge{color:#29c98a;font-weight:700;font-size:.82rem}
+  </style>
+</head>
+<body>
+  <div class="scroll-bar"></div>
+  <div class="bg-orbs"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+  <div id="nav-mount"></div>
+
+  <section class="page-hero">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Pricing</span>
+      <h1 data-reveal>Simple, <span class="text-grad">Transparent</span> Plans</h1>
+      <p class="section-sub" data-reveal data-delay="1" style="max-width:640px;margin:16px auto 0">Choose the engagement model that fits your ambition. Scale up or down anytime.</p>
+      <div class="breadcrumb" data-reveal data-delay="2"><a href="index.html">Home</a> / <span>Pricing</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="toggle-wrap" data-reveal>
+        <span id="lbl-m" style="font-weight:700">Monthly</span>
+        <div class="toggle" id="billToggle" role="switch" aria-label="Billing period"><span class="knob"></span></div>
+        <span id="lbl-y" class="muted">Yearly <span class="save-badge">Save 20%</span></span>
+      </div>
+      <div class="grid g-4">
+        <div class="card price-card" data-reveal data-delay="1"><span class="pill">Starter</span><div class="amt"><span>$</span><span class="val" data-m="2900" data-y="2320">2,900</span><span>/mo</span></div><p class="muted">For growing teams</p><ul><li><i class="fa-solid fa-check"></i> Up to 5 team members</li><li><i class="fa-solid fa-check"></i> Monthly strategy call</li><li><i class="fa-solid fa-check"></i> Business analytics</li><li class="off"><i class="fa-solid fa-xmark"></i> Dedicated partner</li><li class="off"><i class="fa-solid fa-xmark"></i> 24/7 support</li></ul><a href="register.html" class="btn btn-ghost btn-block">Get Started</a></div>
+        <div class="card price-card neon-border" data-reveal data-delay="2" style="transform:scale(1.03)"><span class="pill" style="background:var(--brand-gradient);color:#fff;border:none">Most Popular</span><div class="amt"><span>$</span><span class="val" data-m="6900" data-y="5520">6,900</span><span>/mo</span></div><p class="muted">For scaling enterprises</p><ul><li><i class="fa-solid fa-check"></i> Up to 25 team members</li><li><i class="fa-solid fa-check"></i> Weekly strategy calls</li><li><i class="fa-solid fa-check"></i> Advanced analytics + AI</li><li><i class="fa-solid fa-check"></i> Dedicated partner</li><li class="off"><i class="fa-solid fa-xmark"></i> 24/7 support</li></ul><a href="register.html" class="btn btn-block">Get Started</a></div>
+        <div class="card price-card" data-reveal data-delay="3"><span class="pill">Business</span><div class="amt"><span>$</span><span class="val" data-m="12900" data-y="10320">12,900</span><span>/mo</span></div><p class="muted">For established firms</p><ul><li><i class="fa-solid fa-check"></i> Unlimited members</li><li><i class="fa-solid fa-check"></i> Daily standups</li><li><i class="fa-solid fa-check"></i> Full AI suite</li><li><i class="fa-solid fa-check"></i> Dedicated partner</li><li><i class="fa-solid fa-check"></i> 24/7 priority support</li></ul><a href="register.html" class="btn btn-ghost btn-block">Get Started</a></div>
+        <div class="card price-card" data-reveal data-delay="4"><span class="pill">Enterprise</span><div class="amt" style="font-size:2rem">Custom</div><p class="muted">For global organizations</p><ul><li><i class="fa-solid fa-check"></i> Everything in Business</li><li><i class="fa-solid fa-check"></i> Custom SLAs</li><li><i class="fa-solid fa-check"></i> On-site consultants</li><li><i class="fa-solid fa-check"></i> White-glove onboarding</li><li><i class="fa-solid fa-check"></i> Executive advisory board</li></ul><a href="contact.html" class="btn btn-ghost btn-block">Contact Sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--secondary-bg)">
+    <div class="container">
+      <div class="section-head" data-reveal><span class="eyebrow">Questions</span><h2 class="section-title">Pricing <span class="grad">FAQ</span></h2></div>
+      <div class="grid g-2" style="max-width:900px;margin:0 auto">
+        <div class="card" data-reveal data-delay="1"><h4>Can I switch plans anytime?</h4><p class="muted">Yes — upgrade or downgrade at any point, and we'll prorate the difference.</p></div>
+        <div class="card" data-reveal data-delay="2"><h4>Is there a setup fee?</h4><p class="muted">No hidden fees. Onboarding is included in every plan.</p></div>
+        <div class="card" data-reveal data-delay="1"><h4>Do you offer a trial?</h4><p class="muted">We offer a free 30-minute strategy consultation to get started.</p></div>
+        <div class="card" data-reveal data-delay="2"><h4>What payment methods?</h4><p class="muted">All major cards, wire transfer and invoicing for enterprise.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-mount"></div>
+  <button class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    (function(){
+      const t=document.getElementById('billToggle');
+      const lblM=document.getElementById('lbl-m'), lblY=document.getElementById('lbl-y');
+      t.addEventListener('click',function(){
+        t.classList.toggle('year');
+        const yearly=t.classList.contains('year');
+        lblM.classList.toggle('muted',yearly); lblM.style.fontWeight=yearly?'400':'700';
+        lblY.classList.toggle('muted',!yearly); lblY.style.fontWeight=yearly?'700':'400';
+        document.querySelectorAll('.val').forEach(function(v){
+          const val=yearly?v.dataset.y:v.dataset.m;
+          if(val) v.textContent=Number(val).toLocaleString();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
