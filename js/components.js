@@ -35,7 +35,6 @@
         </li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn hide-mobile" data-theme-toggle aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
         <a href="login.html" class="btn btn-ghost btn-sm hide-mobile">Login</a>
         <a href="register.html" class="btn btn-sm hide-mobile">Get Started</a>
         <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -54,10 +53,10 @@
         </div>
         <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="careers.html">Careers</a></li><li><a href="case-studies.html">Case Studies</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div class="footer-col"><h4>Services</h4><ul class="footer-links"><li><a href="services.html">Strategy</a></li><li><a href="services.html">AI Consulting</a></li><li><a href="services.html">Finance</a></li><li><a href="services.html">Cyber Security</a></li><li><a href="industries.html">Industries</a></li></ul></div>
-        <div class="footer-col"><h4>Get in Touch</h4><ul class="footer-links"><li><a href="#"><i class="fa-solid fa-location-dot"></i> 500 Market St, San Francisco</a></li><li><a href="tel:+18005550100"><i class="fa-solid fa-phone"></i> +1 (800) 555-0100</a></li><li><a href="mailto:hello@novexa.com"><i class="fa-solid fa-envelope"></i> hello@novexa.com</a></li><li><a href="#"><i class="fa-solid fa-clock"></i> Mon–Fri, 9AM–6PM</a></li></ul><div class="footer-news"><form data-newsletter style="display:flex;gap:8px;width:100%"><input type="email" placeholder="Your email" aria-label="Email"><button class="btn btn-sm" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form></div></div>
+        <div class="footer-col"><h4>Get in Touch</h4><ul class="footer-links"><li><a href="#"><i class="fa-solid fa-location-dot"></i> 500 Market St, San Francisco</a></li><li><a href="tel:+18005550100"><i class="fa-solid fa-phone"></i> +1 (800) 555-0100</a></li><li><a href="mailto:hello@stackly.com"><i class="fa-solid fa-envelope"></i> hello@stackly.com</a></li><li><a href="#"><i class="fa-solid fa-clock"></i> Mon–Fri, 9AM–6PM</a></li></ul><div class="footer-news"><form data-newsletter style="display:flex;gap:8px;width:100%"><input type="email" placeholder="Your email" aria-label="Email"><button class="btn btn-sm" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form></div></div>
       </div>
       <div class="footer-bottom">
-        <p>© <span data-year>2026</span> Novexa Consulting. All rights reserved.</p>
+        <p>© <span data-year>2026</span> Stackly Consulting. All rights reserved.</p>
         <div class="flex gap"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="faq.html">FAQ</a></div>
       </div>
     </div>

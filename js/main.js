@@ -7,10 +7,36 @@
   'use strict';
 
   /* ---------- Page loader ---------- */
+  let loader = document.querySelector('.loader');
+  if (!loader) {
+    loader = document.createElement('div');
+    loader.className = 'loader';
+    loader.innerHTML = '<div class="ring"></div><img src="assets/stackly-whitish_blue-logo.webp" alt="Stackly" class="loader-logo">';
+    document.body.insertBefore(loader, document.body.firstChild);
+  }
+  function showLoader() {
+    if (!loader) return;
+    loader.classList.remove('hide');
+    loader.style.opacity = '1';
+    loader.style.visibility = 'visible';
+  }
   window.addEventListener('load', function () {
-    const loader = document.querySelector('.loader');
     if (loader) setTimeout(() => loader.classList.add('hide'), 500);
   });
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href === '#' || href.indexOf('#') === 0 || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('javascript:') === 0) return;
+    let url;
+    try { url = new URL(a.href, window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin) return;
+    e.preventDefault();
+    showLoader();
+    setTimeout(function () {
+      window.location.href = url.href;
+    }, 120);
+  }, true);
 
   /* ---------- Scroll progress bar ---------- */
   const bar = document.querySelector('.scroll-bar');
@@ -41,18 +67,6 @@
     r.style.top = (e.clientY - rect.top - size / 2) + 'px';
     btn.appendChild(r);
     setTimeout(() => r.remove(), 600);
-  });
-
-  /* ---------- Dark / light mode ---------- */
-  const root = document.documentElement;
-  if (localStorage.getItem('novexa-theme') === 'light') root.classList.add('light-mode');
-  document.querySelectorAll('[data-theme-toggle]').forEach(function (t) {
-    t.addEventListener('click', function () {
-      root.classList.toggle('light-mode');
-      localStorage.setItem('novexa-theme', root.classList.contains('light-mode') ? 'light' : 'dark');
-      const icon = t.querySelector('i');
-      if (icon) icon.className = root.classList.contains('light-mode') ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    });
   });
 
   /* ---------- Toast system (global) ---------- */
@@ -190,6 +204,23 @@
       item.classList.toggle('open', !isOpen);
     });
   });
+
+  /* ---------- Page-transition loader on internal navigation ---------- */
+  (function () {
+    const pl = document.querySelector('.page-loader');
+    if (!pl) return;
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;                       // same-page anchors
+      if (a.target === '_blank' || a.hasAttribute('download')) return;   // new tab / download
+      if (/^(mailto:|tel:|javascript:)/i.test(href)) return;             // special schemes
+      if (a.host && a.host !== location.host) return;                    // external site
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      pl.classList.add('show'); // reveal loader while the next page loads
+    });
+  })();
 
   /* ---------- Update footer year ---------- */
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());

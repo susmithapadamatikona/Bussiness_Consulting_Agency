@@ -1,5 +1,5 @@
 /* =========================================================
-   NOVEXA CONSULTING — Global Design System (style.css)
+   STACKLY CONSULTING - Global Design System (style.css)
    Premium futuristic Business Consulting UI
    Shared: variables, reset, layout, navbar, footer,
            buttons, cards, glassmorphism, forms, utilities
@@ -62,23 +62,6 @@
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Light theme override (dark-mode toggle switches to this) */
-/* Toggle switches to a deep-teal DARK variant */
-:root.light-mode {
-  --primary-bg: #0B1F27;
-  --secondary-bg: #0E2731;
-  --card-bg: #12303B;
-  --section-bg: #0E2731;
-  --white: #FFFFFF;
-  --light-text: #E6EDEF;
-  --muted-text: #93A7AE;
-  --nav-bg: rgba(6, 18, 22, 0.88);
-  --glass-bg: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.4);
-}
-:root.light-mode body { background: var(--primary-bg); }
-
 /* ---------- 2. Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -109,7 +92,7 @@ section { position: relative; padding: 100px 0; }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
 .eyebrow {
   display: inline-block; font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: #fff; font-weight: 700; margin-bottom: 16px;
+  color: var(--primary); font-weight: 700; margin-bottom: 16px;
   padding: 7px 18px; border: 1px solid var(--glass-border); border-radius: 40px;
   background: var(--glass-bg); backdrop-filter: blur(10px);
 }
@@ -346,7 +329,28 @@ textarea.control { padding-left: 16px; min-height: 140px; resize: vertical; }
 }
 .loader.hide { opacity: 0; visibility: hidden; }
 .loader .ring { width: 70px; height: 70px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--primary); animation: spin 0.9s linear infinite; }
-.loader .lg { position: absolute; font-family: var(--font-head); font-weight: 700; letter-spacing: 0.2em; color: var(--muted-text); font-size: 0.8rem; margin-top: 110px; }
+.loader-logo {
+  position: absolute;
+  width: min(220px, 56vw);
+  height: auto;
+  object-fit: contain;
+  margin-top: 6px;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.24));
+}
+
+/* ---------- Page transition loader (Stackly, 1.6s) ---------- */
+.page-loader {
+  position: fixed; inset: 0; z-index: 6000; background: #0B1B21;
+  display: grid; place-items: center;
+  animation: plFade 0.5s var(--ease) 1.6s forwards;
+}
+.page-loader.show { animation: none; opacity: 1; visibility: visible; }
+.pl-inner { display: grid; place-items: center; gap: 26px; }
+.pl-logo { height: 58px; width: auto; animation: plPulse 1.4s ease-in-out infinite; }
+.pl-ring { width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.12); border-top-color: var(--accent); animation: plSpin 0.8s linear infinite; }
+@keyframes plFade { to { opacity: 0; visibility: hidden; } }
+@keyframes plSpin { to { transform: rotate(360deg); } }
+@keyframes plPulse { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 
 /* Scroll progress bar */
 .scroll-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--brand-gradient); z-index: 2000; box-shadow: var(--glow); }
