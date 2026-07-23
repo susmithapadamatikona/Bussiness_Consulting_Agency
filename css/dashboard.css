@@ -20,6 +20,23 @@
 .dash-nav a .count { margin-left: auto; background: rgba(13,75,90,0.25); color: var(--primary); font-size: 0.72rem; padding: 2px 8px; border-radius: 20px; font-weight: 700; }
 .dash-nav a.active .count { background: rgba(23,56,74,0.25); color: #17384A; }
 .dash-side-foot { padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+.dash-side-foot .btn {
+  width: 100%;
+  justify-content: center;
+  background: var(--accent-gradient);
+  color: #17384A;
+  border: 1px solid rgba(255,211,25,0.55);
+  box-shadow: 0 10px 24px rgba(255,211,25,0.18);
+  font-weight: 800;
+}
+.dash-side-foot .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255,211,25,0.28);
+  border-color: rgba(255,211,25,0.75);
+}
+.dash-side-foot .btn i {
+  color: inherit;
+}
 
 /* Main */
 .dash-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
