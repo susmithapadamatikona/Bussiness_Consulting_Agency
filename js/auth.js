@@ -54,7 +54,55 @@
   /* ---------- Social buttons ---------- */
   document.querySelectorAll('[data-social]').forEach(function (b) {
     b.addEventListener('click', function () {
-      window.toast && window.toast('Connecting to ' + b.dataset.social + '...', 'info');
+      window.location.href = '404.html';
+    });
+  });
+
+  /* ---------- Role dropdown ---------- */
+  document.querySelectorAll('[data-role-select]').forEach(function (wrap) {
+    const btn = wrap.querySelector('.role-btn');
+    const menu = wrap.querySelector('.role-menu');
+    const label = wrap.querySelector('.role-value');
+    const hidden = wrap.querySelector('input[name="role"]');
+    const options = wrap.querySelectorAll('[data-role-option]');
+
+    if (!btn || !menu || !label || !hidden) return;
+
+    function setRole(value) {
+      hidden.value = value;
+      label.textContent = value;
+      options.forEach(function (opt) {
+        opt.classList.toggle('active', opt.dataset.roleOption === value);
+      });
+    }
+
+    function openMenu() {
+      wrap.classList.add('open');
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      wrap.classList.remove('open');
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    setRole(hidden.value || label.textContent.trim() || 'Administrator');
+    btn.addEventListener('click', function () {
+      if (menu.hidden) openMenu(); else closeMenu();
+    });
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        setRole(opt.dataset.roleOption);
+        closeMenu();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
     });
   });
 

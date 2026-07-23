@@ -4,18 +4,31 @@
 (function () {
   'use strict';
   const burger = document.querySelector('.hamburger');
+  const closeBtn = document.querySelector('.nav-close');
   const links = document.querySelector('.nav-links');
+
+  function closeMenu() {
+    if (!burger || !links) return;
+    burger.classList.remove('open');
+    links.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
   if (burger && links) {
     burger.addEventListener('click', function () {
       burger.classList.toggle('open');
       links.classList.toggle('open');
+      if (closeBtn) closeBtn.classList.toggle('open', links.classList.contains('open'));
       document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
     });
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeMenu);
+    }
     // Close on link click (mobile)
     links.querySelectorAll('a:not(.drop-toggle)').forEach(function (a) {
       a.addEventListener('click', function () {
-        burger.classList.remove('open'); links.classList.remove('open'); document.body.style.overflow = '';
+        closeMenu();
       });
     });
   }
@@ -56,7 +69,7 @@
     if (e.key === 'Escape') {
       const ov = document.querySelector('.search-overlay.show');
       if (ov) ov.classList.remove('show');
-      if (links && links.classList.contains('open')) { links.classList.remove('open'); burger.classList.remove('open'); document.body.style.overflow = ''; }
+      if (links && links.classList.contains('open')) { closeMenu(); }
     }
   });
 })();

@@ -32,7 +32,7 @@
         <div class="icon-badge"><i class="fa-solid ${s.icon}"></i></div>
         <h3>${s.name}</h3>
         <p>${s.desc}</p>
-        <a href="contact.html" class="arrow">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="404.html" class="arrow">Learn More <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </article>`).join('');
 

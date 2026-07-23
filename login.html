@@ -45,10 +45,22 @@
         <form id="loginForm" novalidate>
           <div class="field"><label>Email Address</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="you@company.com"><span class="err">Please enter a valid email.</span></div>
           <div class="field pass-wrap"><label>Password</label><i class="fi fa-solid fa-lock"></i><input class="control" type="password" name="password" required placeholder="••••••••" minlength="6"><button type="button" class="pass-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button><span class="err">Password must be at least 6 characters.</span></div>
-          <div class="field"><label>Select Role</label><i class="fi fa-solid fa-user-tag"></i><select class="control" name="role"><option value="Administrator">Administrator</option><option value="Consultant">Consultant</option><option value="Client">Client</option><option value="Manager">Manager</option></select></div>
+          <div class="field">
+            <label>Select Role</label><i class="fi fa-solid fa-user-tag"></i>
+            <div class="role-select" data-role-select>
+              <button type="button" class="role-btn" aria-expanded="false"><span class="role-value">Administrator</span><i class="fa-solid fa-chevron-down"></i></button>
+              <input type="hidden" name="role" value="Administrator">
+              <div class="role-menu" hidden>
+                <button type="button" class="role-option" data-role-option="Administrator">Administrator</button>
+                <button type="button" class="role-option" data-role-option="Consultant">Consultant</button>
+                <button type="button" class="role-option" data-role-option="Client">Client</button>
+                <button type="button" class="role-option" data-role-option="Manager">Manager</button>
+              </div>
+            </div>
+          </div>
           <div class="remember-row">
             <label class="checkbox"><input type="checkbox" name="remember"><span class="box"><i class="fa-solid fa-check"></i></span> Remember me</label>
-            <a href="forgot-password.html" class="link">Forgot password?</a>
+            <a href="404.html" class="link">Forgot password?</a>
           </div>
           <button class="btn btn-block" type="submit">Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
         </form>

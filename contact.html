@@ -17,6 +17,16 @@
     .info-item .ic{width:52px;height:52px;border-radius:14px;background:var(--brand-gradient);display:grid;place-items:center;color:#fff;flex-shrink:0;font-size:1.2rem}
     .info-item h4{margin:0 0 2px}
     .info-item p{color:var(--muted-text);margin:0;font-size:.92rem}
+    .contact-grid .social-row{margin-top:8px}
+    .contact-grid .social-row a{
+      width:46px;height:46px;
+      background:linear-gradient(135deg,#ffd319,#ffb703);
+      border:1px solid rgba(255,255,255,0.22);
+      color:#17384A;
+      box-shadow:0 14px 30px rgba(255,211,25,0.22);
+      font-size:1.02rem;
+    }
+    .contact-grid .social-row a:hover{color:#17384A;transform:translateY(-3px) scale(1.02)}
     .contact-email-form{
       display:flex;
       align-items:stretch;
@@ -98,12 +108,12 @@
           <p class="muted" style="margin-bottom:24px">We typically respond within one business day.</p>
           <form id="contactForm" novalidate>
             <div class="grid g-2">
-              <div class="field"><label>Full Name</label><i class="fi fa-solid fa-user"></i><input class="control" name="name" required placeholder="Jane Doe"><span class="err">Please enter your name.</span></div>
-              <div class="field"><label>Email</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="jane@email.com"><span class="err">Enter a valid email.</span></div>
+              <div class="field"><label>Full Name</label><i class="fi fa-solid fa-user"></i><input class="control" name="name" required placeholder="Enter your full name"><span class="err">Please enter your name.</span></div>
+              <div class="field"><label>Email</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="Enter an Email"><span class="err">Enter a valid email.</span></div>
             </div>
             <div class="grid g-2">
-              <div class="field"><label>Phone</label><i class="fi fa-solid fa-phone"></i><input class="control" name="phone" placeholder="+1 555 000 0000"><span class="err">Enter a valid phone.</span></div>
-              <div class="field"><label>Company</label><i class="fi fa-solid fa-building"></i><input class="control" name="company" placeholder="Acme Inc."></div>
+              <div class="field"><label>Phone</label><i class="fi fa-solid fa-phone"></i><input class="control" name="phone" placeholder="Enter the Phone number"><span class="err">Enter a valid phone.</span></div>
+              <div class="field"><label>Company</label><i class="fi fa-solid fa-building"></i><input class="control" name="company" placeholder="Enter Company Name"></div>
             </div>
             <div class="field no-icon"><label>Subject</label><select class="control" name="subject"><option>General Inquiry</option><option>Request a Consultation</option><option>Partnership</option><option>Careers</option></select></div>
             <div class="field no-icon"><label>Message</label><textarea class="control" name="message" required placeholder="How can we help?"></textarea><span class="err">Please add a message.</span></div>

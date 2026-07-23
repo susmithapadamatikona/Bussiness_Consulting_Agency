@@ -15,7 +15,7 @@
 <body>
   <div class="page-loader"><div class="pl-inner"><img src="assets/stackly-whitish_blue-logo.webp" alt="Stackly" class="pl-logo"><div class="pl-ring"></div></div></div>
   <div class="auth-wrap">
-    <div class="auth-visual">
+    <div class="auth-visual register-visual">
       <div class="grid-bg"></div>
       <div class="particles" data-particles="20"></div>
       <i class="float-icon fi1 fa-solid fa-rocket"></i>
@@ -42,10 +42,10 @@
         <p class="sub">Get started with your free consulting workspace.</p>
         <form id="registerForm" novalidate>
           <div class="grid g-2">
-            <div class="field"><label>Company Name</label><i class="fi fa-solid fa-building"></i><input class="control" name="company" required placeholder="Acme Inc."><span class="err">Required.</span></div>
-            <div class="field"><label>Full Name</label><i class="fi fa-solid fa-user"></i><input class="control" name="name" required placeholder="Jane Doe"><span class="err">Required.</span></div>
+            <div class="field"><label>Company Name</label><i class="fi fa-solid fa-building"></i><input class="control" name="company" required placeholder="Enter Company Name"><span class="err">Required.</span></div>
+            <div class="field"><label>Full Name</label><i class="fi fa-solid fa-user"></i><input class="control" name="name" required placeholder="Enter Full Name"><span class="err">Required.</span></div>
           </div>
-          <div class="field"><label>Email Address</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="you@company.com"><span class="err">Enter a valid email.</span></div>
+          <div class="field"><label>Email Address</label><i class="fi fa-solid fa-envelope"></i><input class="control" type="email" name="email" required placeholder="Enter an Email"><span class="err">Enter a valid email.</span></div>
           <div class="field">
             <label>Phone Number</label>
             <div class="phone-row">
@@ -56,16 +56,28 @@
                   <ul id="countryList"></ul>
                 </div>
               </div>
-              <input class="control" type="tel" name="phone" required placeholder="555 000 0000">
+              <input class="control" type="tel" name="phone" required placeholder="Enter the Phone Number">
             </div>
             <span class="err">Enter a valid phone number.</span>
           </div>
-          <div class="field"><label>Select Role</label><i class="fi fa-solid fa-user-tag"></i><select class="control" name="role"><option value="Administrator">Administrator</option><option value="Consultant">Consultant</option><option value="Client">Client</option><option value="Manager">Manager</option></select></div>
+          <div class="field">
+            <label>Select Role</label><i class="fi fa-solid fa-user-tag"></i>
+            <div class="role-select" data-role-select>
+              <button type="button" class="role-btn" aria-expanded="false"><span class="role-value">Administrator</span><i class="fa-solid fa-chevron-down"></i></button>
+              <input type="hidden" name="role" value="Administrator">
+              <div class="role-menu" hidden>
+                <button type="button" class="role-option" data-role-option="Administrator">Administrator</button>
+                <button type="button" class="role-option" data-role-option="Consultant">Consultant</button>
+                <button type="button" class="role-option" data-role-option="Client">Client</button>
+                <button type="button" class="role-option" data-role-option="Manager">Manager</button>
+              </div>
+            </div>
+          </div>
           <div class="field pass-wrap"><label>Password</label><i class="fi fa-solid fa-lock"></i><input class="control" type="password" name="password" id="regPass" required placeholder="Create a strong password" minlength="8"><button type="button" class="pass-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
             <div class="strength"><span id="strengthBar"></span></div><div class="strength-label" id="strengthLabel">Password strength</div>
           </div>
           <div class="field pass-wrap"><label>Confirm Password</label><i class="fi fa-solid fa-lock"></i><input class="control" type="password" name="confirm" required placeholder="Re-enter password"><button type="button" class="pass-toggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button><span class="err">Passwords must match.</span></div>
-          <label class="checkbox" style="margin-bottom:22px"><input type="checkbox" name="terms" required><span class="box"><i class="fa-solid fa-check"></i></span> I agree to the <a href="#" class="link">Terms &amp; Privacy Policy</a></label>
+          <label class="checkbox" style="margin-bottom:22px"><input type="checkbox" name="terms" required><span class="box"><i class="fa-solid fa-check"></i></span> I agree to the <a href="404.html" class="link">Terms &amp; Privacy Policy</a></label>
           <button class="btn btn-block" type="submit">Create Account <i class="fa-solid fa-user-plus"></i></button>
         </form>
         <div class="or-divider">or sign up with</div>
