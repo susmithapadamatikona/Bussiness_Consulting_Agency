@@ -35,7 +35,7 @@
       </ul>
       <div class="nav-actions">
         <a href="login.html" class="btn btn-ghost btn-sm hide-mobile">Login</a>
-        <a href="404.html" class="btn btn-sm hide-mobile">Get Started</a>
+        <a href="register.html" class="btn btn-sm hide-mobile">Get Started</a>
         <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </nav>
